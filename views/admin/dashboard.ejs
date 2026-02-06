@@ -1,0 +1,187 @@
+<%- include('../partials/header') %>
+
+<section class="max-w-7xl mx-auto px-6 py-12">
+
+<h1 class="text-3xl font-bold mb-10">
+Admin Dashboard — Bookings
+</h1>
+
+<!-- ================= STATS ================= -->
+
+<div class="grid md:grid-cols-5 gap-6 mb-12">
+
+<div class="bg-gray-900 p-6 rounded-xl">
+<div class="text-gray-400 text-sm">Total Revenue</div>
+<div class="text-yellow-400 text-2xl font-bold">
+₹<%= stats.totalRevenue %>
+</div>
+</div>
+
+<div class="bg-gray-900 p-6 rounded-xl">
+<div class="text-gray-400 text-sm">Today Bookings</div>
+<div class="text-2xl font-bold"><%= stats.todayCount %></div>
+</div>
+
+<div class="bg-gray-900 p-6 rounded-xl">
+<div class="text-gray-400 text-sm">Pending</div>
+<div class="text-yellow-400 text-2xl font-bold">
+<%= stats.pending %>
+</div>
+</div>
+
+<div class="bg-gray-900 p-6 rounded-xl">
+<div class="text-gray-400 text-sm">Confirmed</div>
+<div class="text-green-400 text-2xl font-bold">
+<%= stats.confirmed %>
+</div>
+</div>
+
+<div class="bg-gray-900 p-6 rounded-xl">
+<div class="text-gray-400 text-sm">Completed</div>
+<div class="text-blue-400 text-2xl font-bold">
+<%= stats.completed %>
+</div>
+</div>
+
+</div>
+
+
+<!-- ================= ACTION BAR ================= -->
+
+<div class="flex flex-wrap gap-4 justify-between mb-6">
+
+<input id="searchInput"
+placeholder="Search customer or car..."
+class="bg-gray-900 border border-gray-700 px-4 py-2 rounded w-72">
+
+<a href="/admin/export"
+class="bg-yellow-400 text-black px-6 py-2 rounded font-semibold hover:scale-105 transition">
+Export CSV
+</a>
+
+</div>
+
+
+<!-- ================= TABLE ================= -->
+
+<div class="overflow-x-auto bg-gray-900 rounded-xl">
+
+<table id="bookingTable" class="w-full text-sm">
+
+<tr class="border-b border-gray-800 text-gray-400">
+<th class="p-4 text-left">Customer</th>
+<th>Car</th>
+<th>Days</th>
+<th>Total</th>
+<th>Status</th>
+<th>Delete</th>
+</tr>
+
+<% bookings.forEach(b => { %>
+
+<tr class="border-b border-gray-800 hover:bg-black/40
+
+<%= b.status==='Pending' ? 'bg-yellow-500/5' : '' %>
+<%= b.status==='Confirmed' ? 'bg-green-500/5' : '' %>
+<%= b.status==='Completed' ? 'bg-blue-500/5' : '' %>
+
+">
+
+<td class="p-4">
+<div class="font-semibold"><%= b.name %></div>
+<div class="text-gray-500 text-xs"><%= b.phone %></div>
+<div class="text-gray-500 text-xs"><%= b.email %></div>
+</td>
+
+<td><%= b.car %></td>
+
+<td><%= b.days %></td>
+
+<td class="text-yellow-400 font-semibold">
+₹<%= b.totalPrice %>
+</td>
+
+
+<!-- ===== STATUS SELECT WITH COLOR ===== -->
+
+<td>
+<form method="POST" action="/admin/status/<%= b._id %>">
+
+<select name="status"
+onchange="this.form.submit()"
+class="p-2 rounded text-xs font-semibold border
+
+<%= b.status==='Pending'
+? 'bg-yellow-500/20 text-yellow-400 border-yellow-500/40'
+: '' %>
+
+<%= b.status==='Confirmed'
+? 'bg-green-500/20 text-green-400 border-green-500/40'
+: '' %>
+
+<%= b.status==='Completed'
+? 'bg-blue-500/20 text-blue-400 border-blue-500/40'
+: '' %>
+
+">
+
+<option value="Pending" <%= b.status==='Pending'?'selected':'' %>>
+Pending
+</option>
+
+<option value="Confirmed" <%= b.status==='Confirmed'?'selected':'' %>>
+Confirmed
+</option>
+
+<option value="Completed" <%= b.status==='Completed'?'selected':'' %>>
+Completed
+</option>
+
+</select>
+
+</form>
+</td>
+
+
+<!-- ===== DELETE ===== -->
+
+<td>
+<form method="POST"
+action="/admin/delete/<%= b._id %>"
+onsubmit="return confirm('Delete this booking?')">
+
+<button class="text-red-400 hover:text-red-300 text-xs font-semibold">
+Delete
+</button>
+
+</form>
+</td>
+
+</tr>
+
+<% }) %>
+
+</table>
+
+</div>
+
+</section>
+
+
+<!-- ================= SEARCH SCRIPT ================= -->
+
+<script>
+const input = document.getElementById("searchInput");
+
+input.addEventListener("keyup", function () {
+  const val = this.value.toLowerCase();
+
+  document.querySelectorAll("#bookingTable tr").forEach((row, i) => {
+    if (i === 0) return;
+    row.style.display =
+      row.innerText.toLowerCase().includes(val) ? "" : "none";
+  });
+});
+</script>
+
+<%- include('../partials/footer') %>

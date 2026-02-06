@@ -1,0 +1,154 @@
+<%- include('partials/header') %>
+
+<!-- HERO -->
+<section class="bg-black border-b border-gray-800 py-16 text-center">
+  <h1 class="text-4xl md:text-5xl font-extrabold mb-4" data-aos="fade-up">
+    Book Your Car
+  </h1>
+  <p class="text-gray-400" data-aos="fade-up" data-aos-delay="150">
+    Choose your vehicle and schedule your ride in Chandigarh
+  </p>
+</section>
+
+
+<section class="max-w-7xl mx-auto px-6 py-16 grid lg:grid-cols-3 gap-10">
+
+<!-- ================= LEFT — CAR SELECT ================= -->
+
+<div class="lg:col-span-2">
+
+<h3 class="text-2xl font-bold mb-8">Select Your Car</h3>
+
+<div id="carGrid" class="grid md:grid-cols-2 gap-6">
+
+<!-- Car Card -->
+<div class="carCard card-hover bg-gray-900 p-6 rounded-xl cursor-pointer border border-gray-800"
+     data-car="Fortuner" data-price="5500">
+  <h4 class="text-xl font-bold">Toyota Fortuner</h4>
+  <p class="text-gray-400 text-sm mt-2">SUV • Automatic • Diesel</p>
+  <p class="text-yellow-400 font-bold mt-4">₹5500/day</p>
+</div>
+
+<div class="carCard card-hover bg-gray-900 p-6 rounded-xl cursor-pointer border border-gray-800"
+     data-car="Creta" data-price="3200">
+  <h4 class="text-xl font-bold">Hyundai Creta</h4>
+  <p class="text-gray-400 text-sm mt-2">SUV • Petrol</p>
+  <p class="text-yellow-400 font-bold mt-4">₹3200/day</p>
+</div>
+
+<div class="carCard card-hover bg-gray-900 p-6 rounded-xl cursor-pointer border border-gray-800"
+     data-car="Honda City" data-price="2400">
+  <h4 class="text-xl font-bold">Honda City</h4>
+  <p class="text-gray-400 text-sm mt-2">Sedan • Automatic</p>
+  <p class="text-yellow-400 font-bold mt-4">₹2400/day</p>
+</div>
+
+<div class="carCard card-hover bg-gray-900 p-6 rounded-xl cursor-pointer border border-gray-800"
+     data-car="Swift" data-price="1800">
+  <h4 class="text-xl font-bold">Swift</h4>
+  <p class="text-gray-400 text-sm mt-2">Hatchback • Manual</p>
+  <p class="text-yellow-400 font-bold mt-4">₹1800/day</p>
+</div>
+
+</div>
+
+
+<!-- ================= BOOKING FORM ================= -->
+
+<form action="/booking" method="POST"
+      class="bg-gray-900 p-8 rounded-2xl mt-12 space-y-6"
+      data-aos="fade-up">
+
+<input type="hidden" name="car" id="carInput">
+
+<h3 class="text-xl font-bold mb-4">Customer Details</h3>
+
+<input required name="name" placeholder="Full Name"
+class="w-full p-4 bg-black border border-gray-700 rounded-lg">
+
+<input required name="email" type="email" placeholder="Email"
+class="w-full p-4 bg-black border border-gray-700 rounded-lg">
+
+<input required name="phone" placeholder="Phone"
+class="w-full p-4 bg-black border border-gray-700 rounded-lg">
+
+
+<div class="grid md:grid-cols-2 gap-6">
+
+<!-- ✅ CLICK → OPENS CALENDAR -->
+<input required
+type="text"
+id="pickupDate"
+name="pickupDate"
+placeholder="Click to select pickup date"
+class="p-4 bg-black border border-gray-700 rounded-lg text-white cursor-pointer">
+
+<input required type="number" name="days" id="days"
+placeholder="Number of Days"
+class="p-4 bg-black border border-gray-700 rounded-lg">
+
+</div>
+
+<button class="w-full bg-yellow-400 text-black py-4 rounded-xl font-bold hover:scale-105 transition">
+Confirm Booking
+</button>
+
+</form>
+
+</div>
+
+
+<!-- ================= RIGHT — SUMMARY ================= -->
+
+<div class="bg-gray-900 p-8 rounded-2xl h-fit sticky top-24">
+
+<h3 class="text-xl font-bold mb-6">Booking Summary</h3>
+
+<div class="space-y-4 text-gray-400">
+
+<div>
+Selected Car:
+<div id="sumCar" class="text-white font-semibold">None</div>
+</div>
+
+<div>
+Price Per Day:
+<div id="sumPrice" class="text-white font-semibold">₹0</div>
+</div>
+
+<div>
+Days:
+<div id="sumDays" class="text-white font-semibold">0</div>
+</div>
+
+<hr class="border-gray-800">
+
+<div>
+Total:
+<div id="sumTotal" class="text-yellow-400 text-2xl font-bold">₹0</div>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- ================= SCRIPTS ================= -->
+
+<script src="/js/booking.js"></script>
+
+<!-- ✅ DATE PICKER ACTIVATION -->
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  flatpickr("#pickupDate", {
+    minDate: "today",
+    dateFormat: "Y-m-d",
+    clickOpens: true,
+    allowInput: false
+  });
+});
+</script>
+
+<%- include('partials/footer') %>
